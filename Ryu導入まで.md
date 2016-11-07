@@ -19,4 +19,5 @@ source ~/.bashrc
 pyenv install 3.5.2
 pyenv global 3.5.2
 pip install ryu
+pip install ryu-manager
 ```
