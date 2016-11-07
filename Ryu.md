@@ -28,7 +28,7 @@ class ExampleSwitch13(app_manager.RyuApp):
 
         # install the table-miss flow entry.
         match = parser.OFPMatch()
-        #アクションの指定
+        #アクションの指定・どのエントリにもマッチしなかった場合コントローラーにPacket-Inを送る
         actions = [parser.OFPActionOutput(ofproto.OFPP_CONTROLLER,
                                           ofproto.OFPCML_NO_BUFFER)]
         #追加して終了
