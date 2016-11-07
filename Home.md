@@ -10,4 +10,4 @@ Welcome to the OpenFlow wiki!
 
 [Ryuについて](Ryuについて)
 
-[Ryuスイッチ基本編](Ryu)
+[Ryuスイッチ基本編](Ryu1)
