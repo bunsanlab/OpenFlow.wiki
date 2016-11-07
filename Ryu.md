@@ -85,15 +85,15 @@ class ExampleSwitch13(app_manager.RyuApp):
         else:
             out_port = ofproto.OFPP_FLOOD
 
-        # construct action list.
+        # 見つけた宛先ポートをアクションに追加
         actions = [parser.OFPActionOutput(out_port)]
 
-        # install a flow to avoid packet_in next time.
+        # 宛先ポートがFloodになっていなければ、新しくエントリを追加し、次回からの処理を任せる
         if out_port != ofproto.OFPP_FLOOD:
             match = parser.OFPMatch(in_port=in_port, eth_dst=dst)
             self.add_flow(datapath, 1, match, actions)
 
-        # construct packet_out message and send it.
+        # 最後に未知だったパケットをどう処理するのか教えてあげる
         out = parser.OFPPacketOut(datapath=datapath,
                                   buffer_id=ofproto.OFP_NO_BUFFER,
                                   in_port=in_port, actions=actions,
