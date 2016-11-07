@@ -40,7 +40,7 @@ class ExampleSwitch13(app_manager.RyuApp):
         #送信処理を行う
         self.add_flow(datapath, 0, match, actions)
 
-    #Packet-Inメッセージの送信処理
+    #フローエントリ追加メッセージ送信処理
     def add_flow(self, datapath, priority, match, actions):
         ofproto = datapath.ofproto
         parser = datapath.ofproto_parser
