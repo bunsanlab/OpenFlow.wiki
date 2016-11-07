@@ -1,28 +1,30 @@
-## OpenFlowテスト環境 構築手順(VMware Player)
+## OpenFlowテスト環境 構築手順(ESXi)
 
 
-###1. Ubuntu14.04構築(Desktop版)
-####1-1 Ubuntu14.04-desktop のインストール
-KVM virt-manager を使う場合 Desktop版を使用する(推奨)
+###1. Ubuntu14.04 3台構築(Server版)
+####1-1 Ubuntu14.04-Serverのインストール
+  vm1:OFS1
+  vm2:Cli1
+  vm3:Cli2
 
 ###2. LANセグメント作成
-VMNICを結線するためのLANセグメントを作成する。
+VMNICを結線するためのLANセグメントを作成する。(ESXi上で仮想Switchを必要数作成)
 ####2-1 Create the LAN Segment
-VM Settings -> Hardware -> Network Adapter -> LAN Segments... -> Add
-- kvm_eth1-ofs1_eth3
-- kvm_eth2-ofs2_eth3
-- ofs1_eth2-ofs2_eth3
-- ofs2_eth4-xenserver_eth1
-- ofs3_eth1-xenserver_eth2
-- ofs1_eth1-ofs2_eth1
-- ofs3_eth1-ofs2_eth2
+- ofs1_eth1-cli1-eth0
+- ofs1_eth2-cli2-eth0
 
-###3. KVM構築
-  1. Ubuntu14.04構築(Desktop版)のVMを複製し、「kvm」VMを作成。
-####2-1 NICの追加(VMware Player)
+###3. UbuntuServer構築
+  1. Ubuntu14.04構築(Server版)のVMを複製し、「ofs」「cli1」「cli2」VMを作成。
+####2-1 ofs-NICの追加(ESXi)
 - NIC1 NAT (Default)
-- NIC2 LANSeg (kvm_eth1-ofs1_eth3)
-- NIC3 LANSeg (kvm_eth2-ofs2_eth3)
+- NIC2 LANSeg (ofs1_eth1-cli1-eth0)
+- NIC3 LANSeg (ofs1_eth2-cli2-eth0)
+
+####2-2 cli1-NICの追加(ESXi)
+- NIC1 LANSeg (ofs1_eth1-cli1-eth0)
+
+####2-3 cli2-NICの追加(ESXi)
+- NIC1 LANSeg (ofs1_eth2-cli2-eth0)
 
 ####2-2 hostnameの変更
 vi /etc/hostname
