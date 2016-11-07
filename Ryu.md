@@ -10,13 +10,16 @@ from ryu.lib.packet import ethernet
 
 
 class ExampleSwitch13(app_manager.RyuApp):
+    #OpenFlowのバージョン指定
     OFP_VERSIONS = [ofproto_v1_3.OFP_VERSION]
 
+    #初期化
     def __init__(self, *args, **kwargs):
         super(ExampleSwitch13, self).__init__(*args, **kwargs)
         # initialize mac address table.
         self.mac_to_port = {}
 
+    #初期FEATURのやりとりをエントリ追加
     @set_ev_cls(ofp_event.EventOFPSwitchFeatures, CONFIG_DISPATCHER)
     def switch_features_handler(self, ev):
         datapath = ev.msg.datapath
@@ -25,8 +28,10 @@ class ExampleSwitch13(app_manager.RyuApp):
 
         # install the table-miss flow entry.
         match = parser.OFPMatch()
+        #アクションの指定
         actions = [parser.OFPActionOutput(ofproto.OFPP_CONTROLLER,
                                           ofproto.OFPCML_NO_BUFFER)]
+        #追加して終了
         self.add_flow(datapath, 0, match, actions)
 
     def add_flow(self, datapath, priority, match, actions):
