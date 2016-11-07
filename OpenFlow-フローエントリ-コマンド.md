@@ -63,6 +63,13 @@ ovs-dpctl dump-flows
 ### フローテーブル全体のカウンタ値 確認
 ovs-ofctl dump-aggregate brname
 
+### フローエントリ削除
+ovs-ofctl del-flows brname [sentence]<br>
+例
+```
+ovs-ofctl del-flows br0 dl_src=00:0c:29:85:d5:78
+```
+
 
 
 
