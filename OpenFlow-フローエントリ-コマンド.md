@@ -44,4 +44,13 @@ actions: OUTPUT SET_VLAN_VID SET_VLAN_PCP STRIP_VLAN SET_DL_SRC SET_DL_DST SET_N
 ### OpenFlow コントローラの指定
   ovs-vsctl set-controller brname tcp:ipaddress:port
 
+### フローエントリの例
+```
+ovs-ofctl add-flow br0 'dl_dst=ff:ff:ff:ff:ff:ff, dl_type=0x0806,priority=0, actions=flood'
+ovs-ofctl add-flow br0 'in_port=1, dl_src=00:0c:29:4b:b4:d3, dl_dst=00:0c:29:85:d5:78, dl_type=0x0806, priority=0, actions=output:4'
+ovs-ofctl add-flow br0 'in_port=4, dl_src=00:0c:29:85:d5:78, dl_dst=00:0c:29:4b:b4:d3, dl_type=0x0806, priority=0, actions=output:1'
+ovs-ofctl add-flow br0 'in_port=1, dl_src=00:0c:29:4b:b4:d3, dl_dst=00:0c:29:85:d5:78, dl_type=0x0800, nw_proto=1, priority=0, actions=output:4'
+ovs-ofctl add-flow br0 'in_port=4, dl_src=00:0c:29:85:d5:78, dl_dst=00:0c:29:4b:b4:d3, dl_type=0x0800, nw_proto=1, priority=0, actions=output:1'
+```
+
 
