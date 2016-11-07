@@ -1,1 +1,39 @@
 OpenFlow フローエントリ コマンド
+
+### ブリッジの作成・削除
+  #ovs-vsctl add-br brname
+  #ovs-vsctl del-br brname
+
+#### ブリッジ一覧確認
+  #ovs-vsctl list-be
+
+### ポートの作成(登録)・削除
+  #ovs-vsctl add-port brname eth[]
+  #ovs-vsctl del-port bename eth[]
+
+#### ポートの確認
+  #ovs-vsctl list-ifaces brname
+
+### OVSポート番号とNICの対応付けの確認
+  #ovs-ofctl show brname
+```
+OFPT_FEATURES_REPLY (xid=0x2): dpid:0000000000000001
+n_tables:254, n_buffers:256
+capabilities: FLOW_STATS TABLE_STATS PORT_STATS QUEUE_STATS ARP_MATCH_IP
+actions: OUTPUT SET_VLAN_VID SET_VLAN_PCP STRIP_VLAN SET_DL_SRC SET_DL_DST SET_NW_SRC SET_NW_DST SET_NW_TOS SET_TP_SRC SET_TP_DST ENQUEUE
+ 1(eth1): addr:************
+     config:     0
+     state:      0
+     current:    1GB-FD COPPER AUTO_NEG
+     advertised: 10MB-HD 10MB-FD 100MB-HD 100MB-FD 1GB-HD 1GB-FD COPPER AUTO_NEG AUTO_PAUSE
+     supported:  10MB-HD 10MB-FD 100MB-HD 100MB-FD 1GB-HD 1GB-FD COPPER AUTO_NEG
+     speed: 1000 Mbps now, 1000 Mbps max
+ 2(eth2): addr:************
+     config:     0
+     state:      0
+     current:    1GB-FD COPPER AUTO_NEG
+     advertised: 10MB-HD 10MB-FD 100MB-HD 100MB-FD 1GB-HD 1GB-FD COPPER AUTO_NEG AUTO_PAUSE
+     supported:  10MB-HD 10MB-FD 100MB-HD 100MB-FD 1GB-HD 1GB-FD COPPER AUTO_NEG
+     speed: 1000 Mbps now, 1000 Mbps max
+```
+
