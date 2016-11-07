@@ -1,5 +1,8 @@
 OpenFlow フローエントリ コマンド
 
+### 全ブリッジの状態確認
+  # ovs-vsctl show
+
 ### ブリッジの作成・削除
   #ovs-vsctl add-br brname<br>
   #ovs-vsctl del-br brname
