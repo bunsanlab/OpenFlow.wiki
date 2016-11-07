@@ -8,4 +8,6 @@ Welcome to the OpenFlow wiki!
 
 [Ryu導入まで](Ryu導入まで)
 
-[Ryu基本編](Ryu)
+[Ryuについて](Ryuについて)
+
+[Ryuスイッチ基本編](Ryu)
