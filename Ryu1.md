@@ -100,6 +100,7 @@ class ExampleSwitch13(app_manager.RyuApp):
                                   data=msg.data)
         datapath.send_msg(out)
 ```
+これの改善点はフローエントリに追加する時にidle_timeoutを追加し、しばらく通信がないものは削除し、macテーブルが無限に増えないようにすべき
 
 OFS-Controller:
 ryu-manager switch.py
