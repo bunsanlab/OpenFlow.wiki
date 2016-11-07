@@ -39,9 +39,9 @@ actions: OUTPUT SET_VLAN_VID SET_VLAN_PCP STRIP_VLAN SET_DL_SRC SET_DL_DST SET_N
      supported:  10MB-HD 10MB-FD 100MB-HD 100MB-FD 1GB-HD 1GB-FD COPPER AUTO_NEG
      speed: 1000 Mbps now, 1000 Mbps max
 ```
-### OpenFlow コントローラの指定
+### L2Switchとしての動作無効効果
   ovs-vsctl set-fail-mode brname secure<br>
-- L2Switchとしての動作無効効果
+### OpenFlow コントローラの指定
   ovs-vsctl set-controller brname tcp:ipaddress:port
 
 
