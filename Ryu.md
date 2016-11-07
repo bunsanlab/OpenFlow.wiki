@@ -31,9 +31,10 @@ class ExampleSwitch13(app_manager.RyuApp):
         #アクションの指定・どのエントリにもマッチしなかった場合コントローラーにPacket-Inを送る
         actions = [parser.OFPActionOutput(ofproto.OFPP_CONTROLLER,
                                           ofproto.OFPCML_NO_BUFFER)]
-        #追加して終了
+        #送信処理を行う
         self.add_flow(datapath, 0, match, actions)
 
+    #Packet-Inメッセージの送信処理
     def add_flow(self, datapath, priority, match, actions):
         ofproto = datapath.ofproto
         parser = datapath.ofproto_parser
@@ -45,6 +46,7 @@ class ExampleSwitch13(app_manager.RyuApp):
                                 match=match, instructions=inst)
         datapath.send_msg(mod)
 
+    #Packet-Inメッセージが届いた時の処理
     @set_ev_cls(ofp_event.EventOFPPacketIn, MAIN_DISPATCHER)
     def _packet_in_handler(self, ev):
         msg = ev.msg
