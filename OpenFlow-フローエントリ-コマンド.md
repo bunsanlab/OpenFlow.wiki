@@ -58,7 +58,10 @@ ovs-ofctl add-flow br0 'in_port=1, dl_src=00:0c:29:4b:b4:d3, dl_dst=00:0c:29:85:
 ovs-ofctl add-flow br0 'in_port=4, dl_src=00:0c:29:85:d5:78, dl_dst=00:0c:29:4b:b4:d3, dl_type=0x0800, nw_proto=1, priority=0, actions=output:1'
 ```
 ### 直近にヒットしたフローエントリ確認
-ovs-dpctl dump-flows switch
+ovs-dpctl dump-flows
+
+### フローテーブル全体のカウンタ値 確認
+ovs-ofctl dump-aggregate brname
 
 
 
