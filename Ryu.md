@@ -49,12 +49,12 @@ class ExampleSwitch13(app_manager.RyuApp):
     #Packet-Inメッセージが届いた時の処理
     @set_ev_cls(ofp_event.EventOFPPacketIn, MAIN_DISPATCHER)
     def _packet_in_handler(self, ev):
+        #Packet-Inメッセージから届いたデータを取り出していく
         msg = ev.msg
         datapath = msg.datapath
         ofproto = datapath.ofproto
         parser = datapath.ofproto_parser
 
-        # get Datapath ID to identify OpenFlow switches.
         dpid = datapath.id
         self.mac_to_port.setdefault(dpid, {})
 
@@ -64,16 +64,13 @@ class ExampleSwitch13(app_manager.RyuApp):
         dst = eth_pkt.dst
         src = eth_pkt.src
 
-        # get the received port number from packet_in message.
+        # Macアドレスを更新する
         in_port = msg.match['in_port']
-
         self.logger.info("packet in %s %s %s %s", dpid, src, dst, in_port)
-
-        # learn a mac address to avoid FLOOD next time.
         self.mac_to_port[dpid][src] = in_port
 
-        # if the destination mac address is already learned,
-        # decide which port to output the packet, otherwise FLOOD.
+        # 自分が持っているmacテーブルと照合する
+        # どこのポートに送るか決める, otherwise FLOOD.
         if dst in self.mac_to_port[dpid]:
             out_port = self.mac_to_port[dpid][dst]
         else:
