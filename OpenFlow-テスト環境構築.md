@@ -77,8 +77,8 @@ ifconfig で設定内容を確認
 
 ###3. OpenvSwitchのインストール
 ####3-1 openvswitchのインストール
-apt-get -y update
-apt-get -y openvswitch-switch
+  apt-get -y update
+  apt-get -y install openvswitch-switch
 
 
 
