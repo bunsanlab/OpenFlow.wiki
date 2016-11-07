@@ -1,9 +1,9 @@
 ### サンプル Switchingハブの作成
 リアクティブ型
-基本的に全部コントローラーに送り、
-macテーブルを更新
-macテーブルと照合
-なかったらFlood
+基本的に全部コントローラーに送り、  
+macテーブルを更新  
+macテーブルと照合  
+なかったらFlood  
 
 ```
 from ryu.base import app_manager
