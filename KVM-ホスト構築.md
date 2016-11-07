@@ -26,17 +26,8 @@ VMNICを結線するためのLANセグメントを作成する。(ESXi上で仮�
 ####2-3 cli2-NICの追加(ESXi)
 - NIC1 LANSeg (ofs1_eth2-cli2-eth0)
 
-####2-2 hostnameの変更
-vi /etc/hostname
-```
-kvm
-```
-vi /etc/hosts
-```
-127.0.0.1   localhost
-ipaddress   kvm
-```
-###2-3 IPaddressの変更
+###2-4 IPaddressの変更
+VM:ofs
 vi /etc/network/interfaces
 ```
 auto eth0
@@ -61,24 +52,26 @@ iface eth2 inet manual
 up ifconfig $IFACE 0.0.0.0 promisc up
 post-down ifconfig $IFACE down
 ```
+VM:cli1
+vi /etc/network/interfaces
+```
+auto eth0
+iface eth0 inet static
+address 192.168.0.200
+netmask 255.255.255.0
+gateway 192.168.0.1
+dns-nameservers 192.168.0.1
+```
+VM:cli2
+vi /etc/network/interfaces
+```
+auto eth0
+iface eth0 inet static
+address 192.168.0.200
+netmask 255.255.255.0
+gateway 192.168.0.1
+dns-nameservers 192.168.0.1
+```
+
 reboot
 ifconfig で設定内容を確認
-
-####2-4 必要パッケージインストール
-apt -y install qemu-kvm
-apt -y install libvirt0 libvirt-bin python-libvirt virt-manager
-reboot
-KVMが機能するか確認
-$kvm-ok
-```
-INFO: /dev/kvm exists
-KVM acceleration can be used
-```
-
-###3. The Create a VM on KVM ubuntu
-####3-1 ISOを用意
-wget http://releases.ubuntu.com/14.04.5/ubuntu-14.04.5-server-i386.iso
-
-
-
-
