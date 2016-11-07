@@ -1,14 +1,14 @@
 OpenFlow フローエントリ コマンド
 
 ### ブリッジの作成・削除
-  #ovs-vsctl add-br brname
+  #ovs-vsctl add-br brname<br>
   #ovs-vsctl del-br brname
 
 #### ブリッジ一覧確認
   #ovs-vsctl list-be
 
 ### ポートの作成(登録)・削除
-  #ovs-vsctl add-port brname eth[]
+  #ovs-vsctl add-port brname eth[]<br>
   #ovs-vsctl del-port bename eth[]
 
 #### ポートの確認
