@@ -2,7 +2,7 @@
 #Ryu導入   Ubuntu 16.04
 
 ```
-sudo apt-get install libbz2-dev libreadline-dev libsqlite3-dev libssl-dev zlib1g-dev vim libnss3-tools build-essential python-dev python-pip openssl sqlite3 gcc make git
+sudo apt-get -y install libbz2-dev libreadline-dev libsqlite3-dev libssl-dev zlib1g-dev vim libnss3-tools build-essential python-dev python-pip openssl sqlite3 gcc make git
 
 git clone https://github.com/yyuu/pyenv.git ~/.pyenv
 ```
