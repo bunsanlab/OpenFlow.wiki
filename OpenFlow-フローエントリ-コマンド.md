@@ -70,6 +70,12 @@ ovs-ofctl del-flows brname [sentence]<br>
 ovs-ofctl del-flows br0 dl_src=00:0c:29:85:d5:78
 ```
 
+### フローエントリー 表示
+
+```
+ovs-ofctl dump-flows brname
+```
+
 ### データパスIDをセット
 ovs-vsctl set bridge brname other-config:datapath-id=0000000000000001
 
