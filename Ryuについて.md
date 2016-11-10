@@ -28,4 +28,22 @@ msg.datapat = ryu.controller.controller.Datapath
 
 ---
 
+controller内のeventハンドラ?
 
+1. class EventConfSwitchSet(event.EventBase):
+2. class EventConfSwitchDel(event.EventBase):
+3. class EventDPBase(event.EventBase):
+4. class EventBase(object):
+5. class EventRequestBase(EventBase):
+6. class EventReplyBase(EventBase):
+7. class EventNetworkDel(event.EventBase):
+8. class EventNetworkPort(event.EventBase):
+9. class EventMacAddress(event.EventBase):
+10. class EventOFPMsgBase(event.EventBase):
+11. class EventOFPStateChange(event.EventBase):
+12. class EventOFPPortStateChange(event.EventBase):
+13. class EventTunnelKeyBase(event.EventBase):
+14. class EventTunnelPort(event.EventBase):
+15. class EventConfSwitchDelDPID(event.EventBase):
+
+---
