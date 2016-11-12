@@ -6,10 +6,4 @@ Welcome to the OpenFlow wiki!
 
 [OpenFlow-フローエントリ-コマンド](OpenFlow-フローエントリ-コマンド)
 
-[Ryu導入まで](Ryu導入まで)
-
-[Ryuについて](Ryuについて)
-
-[Ryuスイッチ実装 基本編](Ryu1)
-
-[Ryuスイッチ実装　検証項目](検証項目)
+[Ryu](Ryu)
