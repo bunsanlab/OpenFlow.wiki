@@ -11,7 +11,7 @@ match = parser.OFPMatch(条件分,)
 - metadata : テーブル間で情報を受け渡すために用いられるメタデータ
 - eth_dst  :         Ethernetの宛先MACアドレス
 - eth_src   :        Ethernetの送信元MACアドレス
-- eth_type   :       Ethernetのフレームタイプ
+- eth_type   :       Ethernetのフレームタイプ (IPでMatchするときは必須！！！！！！)
 - vlan_vid   :                   VLAN ID
 - vlan_pcp   :                   VLAN PCP
 - ip_dscp   :            IP DSCP
