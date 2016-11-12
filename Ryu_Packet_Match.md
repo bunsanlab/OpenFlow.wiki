@@ -46,6 +46,7 @@ match = parser.OFPMatch(条件分,)
 - pbb_isid      :        802.1ah PBBのI-SID
 - tunnel_id     :        論理ポートに関するメタデータ
 - ipv6_exthdr   :    IPv6の拡張ヘッダの擬似フィールド
+
 #### Output 一覧
 - OFPP_IN_PORT  :      受信ポートに転送されます
 - OFPP_TABLE   :       先頭のフローテーブルに摘要されます
