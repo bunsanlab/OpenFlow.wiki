@@ -6,7 +6,8 @@ match = parser.OFPMatch(条件分,)
 ```
 
 #### マッチ一覧
-
+- in_port : 受信ポートの番号
+- in_phy_port : 受信ポートの物理ポート
 - metadata : テーブル間で情報を受け渡すために用いられるメタデータ
 - eth_dst  :         Ethernetの宛先MACアドレス
 - eth_src   :        Ethernetの送信元MACアドレス
