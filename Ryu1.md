@@ -8,7 +8,7 @@
   6. その処理をフローエントリとして追加  
   7. 次回からは、コントローラーに聞きに来ないで処理する
 
-```
+```python
 from ryu.base import app_manager
 from ryu.controller import ofp_event
 from ryu.controller.handler import CONFIG_DISPATCHER, MAIN_DISPATCHER
