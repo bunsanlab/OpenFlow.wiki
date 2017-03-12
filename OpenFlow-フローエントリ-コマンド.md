@@ -77,7 +77,7 @@ ovs-ofctl dump-flows brname
 ```
 
 ### データパスIDをセット
-``
+```
 ovs-vsctl set bridge brname other-config:datapath-id=0000000000000001
 ```
 
