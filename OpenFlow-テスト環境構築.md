@@ -78,7 +78,15 @@ ifconfig で設定内容を確認
 ###3. OpenvSwitchのインストール
 ####3-1 openvswitchのインストール
 - apt-get -y update
-- apt-get -y install openvswitch-switch
+- wget http://openvswitch.org/releases/openvswitch-2.3.1.tar.gz
+- tar zxf openvswitch-2.3.1.tar.gz
+- cd openvswitch-2.3.1
+- sudo apt-get update -q
+- sudo apt-get install -q -y build-essential autoconf fakeroot libtool debhelper automake libssl-dev python-all python-qt4 python-twisted-conch
+- cd openvswitch-2.3.1
+- fakeroot debian/rules binary
+- cd ../
+- sudo dpkg -i openvswitch-common_2.3.1-1_amd64.deb openvswitch-switch_2.3.1-1_amd64.deb
 
 
 
