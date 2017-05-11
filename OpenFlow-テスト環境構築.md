@@ -1,32 +1,32 @@
 ## OpenFlowテスト環境 構築手順(ESXi)
 #####16.04だとうまく動かなかった
 
-###1. Ubuntu14.04 3台構築(Server版)
-####1-1 Ubuntu14.04-Serverのインストール
+### 1. Ubuntu14.04 3台構築(Server版)
+#### 1-1 Ubuntu14.04-Serverのインストール
   vm1:OFS1 (OpenFlow Switch)
   vm2:Cli1 (クライアント)
   vm3:Cli2 (クライアント)
 
-###2. LANセグメント作成
+### 2. LANセグメント作成
 VMNICを結線するためのLANセグメントを作成する。(ESXi上で仮想Switchを必要数作成)
-####2-1 Create the LAN Segment
+#### 2-1 Create the LAN Segment
 - ofs1_eth1-cli1-eth0
 - ofs1_eth2-cli2-eth0
 
-###3. UbuntuServer構築
+### 3. UbuntuServer構築
   1. Ubuntu14.04構築(Server版)のVMを複製し、「ofs」「cli1」「cli2」VMを作成。
-####2-1 ofs-NICの追加(ESXi)
+#### 2-1 ofs-NICの追加(ESXi)
 - NIC1 LANSeg (VLAN1:対外接続用)
 - NIC2 LANSeg (ofs1_eth1-cli1-eth0)
 - NIC3 LANSeg (ofs1_eth2-cli2-eth0)
 
-####2-2 cli1-NICの追加(ESXi)
+#### 2-2 cli1-NICの追加(ESXi)
 - NIC1 LANSeg (ofs1_eth1-cli1-eth0)
 
-####2-3 cli2-NICの追加(ESXi)
+#### 2-3 cli2-NICの追加(ESXi)
 - NIC1 LANSeg (ofs1_eth2-cli2-eth0)
 
-###2-4 IPaddressの変更
+### 2-4 IPaddressの変更
 VM:ofs
 vi /etc/network/interfaces
 ```
@@ -75,8 +75,8 @@ dns-nameservers 192.168.0.1
 reboot
 ifconfig で設定内容を確認
 
-###3. OpenvSwitchのインストール
-####3-1 openvswitchのインストール
+### 3. OpenvSwitchのインストール
+#### 3-1 openvswitchのインストール
 - apt-get -y update
 - wget http://openvswitch.org/releases/openvswitch-2.3.1.tar.gz
 - tar zxf openvswitch-2.3.1.tar.gz
