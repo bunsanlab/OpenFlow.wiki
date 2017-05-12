@@ -86,4 +86,4 @@ ovs-vsctl set bridge brname other-config:datapath-id=0000000000000001
 ovs-vsctl set bridge br0 protocols=OpenFlow10,OpenFlow12,OpenFlow13
 ```
 
-
+http://komeiy.hatenablog.com/entry/2015/06/26/233746
